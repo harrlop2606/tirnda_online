@@ -96,8 +96,9 @@ a { color: #5C6B1E; }
 
 /* Tabla */
 .tabla { border-collapse: collapse; width: 100%; font-size: 14px; }
-.tabla td { padding: 10px 14px; border: 1px solid #dddddd; }
-.tabla__fila--cabecera td { background: #2B3318; color: #ffffff; font-weight: bold; }
+.tabla td, .tabla th { padding: 10px 14px; border: 1px solid #dddddd; text-align: left; }
+.tabla th[scope="row"] { font-weight: normal; }
+.tabla__fila--cabecera th { background: #2B3318; color: #ffffff; font-weight: bold; }
 .tabla-contenedor { overflow-x: auto; }
 
 /* Formulario */
