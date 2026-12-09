@@ -162,3 +162,11 @@ a { color: #5C6B1E; }
     border-radius: 0 0 8px 8px;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .banner__texto {
+    animation: none;
+    padding-left: 0;
+    white-space: normal;
+  }
+}
