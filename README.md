@@ -15,7 +15,7 @@ Rellena una fila por cada mejora que apliques. En «Dónde» indica el fichero y
 | --- | ----- | --------------- | -------------------------- | ---------------------------------- |
 | 1 | 'index.html', '<html>' | Añadí 'lang="es"' | 3.1.1 (A) | Sin idioma, el lector de pantalla leía mal el texto en español. Ayuda a personas ciegas.|
 | 2 | `index.html`, `<title>` | Cambié «Document» por un título descriptivo | 2.4.2 (A) | «Document» no decía qué página era. Ayuda a personas ciegas, que lo oyen al entrar, y a quien tiene muchas pestañas abiertas. |
-| 3   |       |                 |                            |                                    |
+| 3 | `index.html`, `<img>` del logo y de los 3 productos | Cambié `alt="logo.png"` por un texto con sentido y añadí `alt` a las 3 fotos de producto | 1.1.1 Contenido no textual (A) | El logo se leía como «logo punto png» y las fotos no tenían `alt`, así que no se sabía qué producto era cada una. Ayuda a personas ciegas que usan lector de pantalla. |
 | 4   |       |                 |                            |                                    |
 | 5   |       |                 |                            |                                    |
 | 6   |       |                 |                            |                                    |
