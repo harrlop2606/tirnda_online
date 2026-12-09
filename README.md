@@ -14,7 +14,7 @@ Rellena una fila por cada mejora que apliques. En «Dónde» indica el fichero y
 | Nº  | Dónde | Qué he cambiado | Criterio WCAG (nº y nivel) | Por qué (problema y a quién ayuda) |
 | --- | ----- | --------------- | -------------------------- | ---------------------------------- |
 | 1 | 'index.html', '<html>' | Añadí 'lang="es"' | 3.1.1 (A) | Sin idioma, el lector de pantalla leía mal el texto en español. Ayuda a personas ciegas.|
-| 2   |       |                 |                            |                                    |
+| 2 | `index.html`, `<title>` | Cambié «Document» por un título descriptivo | 2.4.2 (A) | «Document» no decía qué página era. Ayuda a personas ciegas, que lo oyen al entrar, y a quien tiene muchas pestañas abiertas. |
 | 3   |       |                 |                            |                                    |
 | 4   |       |                 |                            |                                    |
 | 5   |       |                 |                            |                                    |
