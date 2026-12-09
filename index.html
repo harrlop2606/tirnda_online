@@ -42,7 +42,7 @@
         <p class="producto__descripcion">Equilibrado, con notas de hierba recién cortada y almendra verde.</p>
         <p class="producto__precio">8,90 €</p>
         <a class="producto__enlace" href="#">Más información<span class="sr-only"> sobre Virgen Extra Sierra</span></a>
-        <div class="boton" onclick="anadir('Virgen Extra Sierra')">Añadir al carrito</div>
+        <button type="button" class="boton" onclick="anadir('Virgen Extra Sierra')" aria-label="Añadir al carrito: Virgen Extra Sierra">Añadir al carrito</button>
       </div>
 
       <div class="producto">
@@ -51,7 +51,7 @@
         <p class="producto__descripcion">Intenso y afrutado, con un amargor y picor muy marcados.</p>
         <p class="producto__precio">11,50 €</p>
         <a class="producto__enlace" href="#">Más información<span class="sr-only"> sobre Picual Cosecha Temprana</span></a>
-        <div class="boton" onclick="anadir('Picual Cosecha Temprana')">Añadir al carrito</div>
+        <button type="button" class="boton" onclick="anadir('Picual Cosecha Temprana')" aria-label="Añadir al carrito: Picual Cosecha Temprana">Añadir al carrito</button>
       </div>
 
       <div class="producto">
@@ -60,7 +60,7 @@
         <p class="producto__descripcion">Suave y dulce, ideal para ensaladas, pescados y repostería.</p>
         <p class="producto__precio">9,80 €</p>
         <a class="producto__enlace" href="#">Más información<span class="sr-only"> sobre Ecológico Hojiblanca</span></a>
-        <div class="boton" onclick="anadir('Ecológico Hojiblanca')">Añadir al carrito</div>
+        <button type="button" class="boton" onclick="anadir('Ecológico Hojiblanca')" aria-label="Añadir al carrito: Ecológico Hojiblanca">Añadir al carrito</button>
       </div>
 
     </div>
@@ -100,11 +100,18 @@
 
     <h4 class="seccion__titulo">Contacto</h4>
     <form class="formulario" action="#" method="post">
-      <input class="formulario__control" type="text" id="nombre" name="nombre" placeholder="Nombre">
-      <input class="formulario__control" type="text" id="correo" name="correo" placeholder="Correo electrónico">
-      <input class="formulario__control" type="text" id="telefono" name="telefono" placeholder="Teléfono">
-      <textarea class="formulario__control formulario__control--mensaje" id="mensaje" name="mensaje" placeholder="Mensaje"></textarea>
-      <div class="boton boton--enviar" onclick="enviar()">Enviar mensaje</div>
+      <label for="nombre">Nombre</label>
+      <input class="formulario__control" type="text" id="nombre" name="nombre" autocomplete="name">
+
+      <label for="correo">Correo electrónico</label>
+      <input class="formulario__control" type="email" id="correo" name="correo" autocomplete="email">
+
+      <label for="telefono">Teléfono</label>
+      <input class="formulario__control" type="tel" id="telefono" name="telefono" autocomplete="tel">
+
+      <label for="mensaje">Mensaje</label>
+      <textarea class="formulario__control formulario__control--mensaje" id="mensaje" name="mensaje"></textarea>
+      <button type="button" class="boton boton--enviar" onclick="enviar()">Enviar mensaje</button>
     </form>
 
   </main>

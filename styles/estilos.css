@@ -91,6 +91,10 @@ a { color: #5C6B1E; }
   font-weight: bold;
   border-radius: 6px;
   cursor: pointer;
+  border: 0;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
 }
 .carrito { margin-top: 16px; font-size: 15px; }
 
@@ -141,6 +145,8 @@ a { color: #5C6B1E; }
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.formulario label { font-size: 13px; color: #595959; margin-bottom: -6px; }
 
 @media (max-width: 600px) {
   .hero__imagen { height: 200px; border-radius: 8px 8px 0 0; }
