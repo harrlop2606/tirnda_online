@@ -9,11 +9,11 @@ Nombre y apellidos:Hugo Arrabal López
 
 ## 1. Las 15 mejoras
 
-Rellena una fila por cada mejora que apliques. En «Dónde» indica el fichero y el elemento (por ejemplo, 'index.html', etiqueta '<html>'). En «Por qué» explica el problema y a qué usuarios afecta, con tus palabras.
+Rellena una fila por cada mejora que apliques. En «Dónde» indica el fichero y el elemento (por ejemplo, `index.html`, etiqueta `<html>`). En «Por qué» explica el problema y a qué usuarios afecta, con tus palabras.
 
 | Nº  | Dónde | Qué he cambiado | Criterio WCAG (nº y nivel) | Por qué (problema y a quién ayuda) |
 | --- | ----- | --------------- | -------------------------- | ---------------------------------- |
-| 1 | 'index.html', '<html>' | Añadí 'lang="es"' | 3.1.1 (A) | Sin idioma, el lector de pantalla leía mal el texto en español. Ayuda a personas ciegas.|
+| 1 | `index.html`, `<html>` | Añadí `lang="es"` | 3.1.1 (A) | Sin idioma, el lector de pantalla leía mal el texto en español. Ayuda a personas ciegas.|
 | 2 | `index.html`, `<title>` | Cambié «Document» por un título descriptivo | 2.4.2 (A) | «Document» no decía qué página era. Ayuda a personas ciegas, que lo oyen al entrar, y a quien tiene muchas pestañas abiertas. |
 | 3 | `index.html`, `<img>` del logo y de los 3 productos | Cambié `alt="logo.png"` por un texto con sentido y añadí `alt` a las 3 fotos de producto | 1.1.1 Contenido no textual (A) | El logo se leía como «logo punto png» y las fotos no tenían `alt`, así que no se sabía qué producto era cada una. Ayuda a personas ciegas que usan lector de pantalla. |
 | 4 | `index.html`, cabecera, menú, contenido y pie | Cambié los `div` por `<header>`, `<nav>`, `<main>` y `<footer>` | 1.3.1 Información y relaciones (A) | Todo eran `div` y el lector de pantalla no podía saltar entre cabecera, menú, contenido y pie. Ayuda a personas ciegas, que navegan por regiones. |
@@ -43,19 +43,35 @@ Herramienta utilizada (axe DevTools, WAVE o Lighthouse):
 - Resultado **antes** de mis cambios (nº de errores o puntuación):
 - Resultado **después** de mis cambios:
 - Problemas que la herramienta **no** detectó y que encontraste tú (indica cuáles y cómo los encontraste):
+  - **Título «Document»**: existe, así que la herramienta lo da por bueno. Lo vi en la pestaña del navegador.
+  - **`alt="logo.png"`**: el atributo existe, pero NVDA leía «logo punto png».
+  - **Enlaces «haz clic aquí» y tres «Más información» iguales**: tienen texto, pero no dicen a dónde llevan. Lo vi en la lista de enlaces de NVDA.
+  - **Foco invisible** (`outline: none`): lo vi al pulsar Tab y no saber dónde estaba.
+  - **Anchos fijos (reflow)**: lo vi al ampliar al 400 % y a 320 px, porque salía scroll horizontal.
+  - **Botones hechos con `div onclick`**: Tab no llegaba a ellos y la herramienta no los trata como controles.
+  - **Banner animado sin pausa**: lo vi moverse sin parar en el navegador.
+  - **Errores del formulario solo con borde rojo y `alert`**: lo vi al enviar el formulario vacío.
 
 ## 4. Pruebas manuales
 
 (Marca con una X lo que has comprobado y anota qué has visto.)
 
-- [ ] Recorrer la página solo con el teclado (Tab, Mayús+Tab, Enter y Espacio):
-- [ ] Ampliar la página al 200 % y a 400 % (ancho equivalente de 320 px):
+- [X] Recorrer la página solo con el teclado (Tab, Mayús+Tab, Enter y Espacio):
+- [X] Ampliar la página al 200 % y a 400 % (ancho equivalente de 320 px):
 - [X] Probar el formulario con errores (vacío y con un correo sin @):
-- [ ] Escuchar la página con un lector de pantalla (Orca en Linux, NVDA en Windows) durante al menos un minuto:
+- [X] Escuchar la página con un lector de pantalla (Orca en Linux, NVDA en Windows) durante al menos un minuto:
 
 ## 5. Reflexión
 
 1. ¿Qué mejora crees que beneficia a más tipos de usuarios? Razónalo:
-2. ¿Por qué un '<div onclick="...">' no equivale a un '<button>'? Pon al menos tres diferencias:
+Creo que el contraste de colores (mejora 9), porque ayuda a mucha gente a la vez: personas con poca visión, con daltonismo, mayores que ven peor, y cualquiera que mire el móvil al sol. El gris `#999999` sobre blanco se leía mal para casi todo el mundo, no solo para quien tiene una discapacidad. Los títulos y las etiquetas del formulario también ayudan a bastante gente, pero el contraste afecta a todo el texto de la página.
+2. ¿Por qué un `<div onclick="...">` no equivale a un `<button>`? Pon al menos tres diferencias:
+- El `div` no recibe el foco con Tab, así que quien usa teclado no puede llegar a él. El `button` sí.
+   - El `div` no se activa con Enter ni Espacio, solo con clic. El `button` responde a las tres cosas.
+   - El lector de pantalla no anuncia un `div` como botón, solo lee el texto; el `button` se anuncia como «botón» con su nombre.
+   - Un `button` además tiene estados propios (por ejemplo deshabilitado) y dentro de un formulario puede enviarlo, y con el `div` habría que programar todo eso a mano con JavaScript y ARIA.
 3. ¿Qué no puede detectar una herramienta automática y por qué sigue siendo necesaria la revisión manual?
+   Una herramienta solo comprueba si las cosas existen, no si tienen sentido. En mi página Lighthouse no marcaba `alt="logo.png"` ni el título «Document» porque existían, aunque no decían nada útil. Tampoco detectó los tres «Más información» iguales, el foco quitado con `outline: none` en el CSS, los `div` que hacían de botón, el banner que se movía sin parar ni el desbordamiento al ampliar al 400 %. Eso solo lo vi navegando con teclado, ampliando la página y escuchándola con NVDA. Hace falta revisión manual porque la accesibilidad depende de cómo se usa la página de verdad.
+
 4. ¿Qué nivel de conformidad WCAG (A, AA o AAA) crees que cumple ahora la página? ¿Qué más comprobarías para afirmarlo?
+ Creo que cumple el nivel AA en lo que he revisado: corregí los fallos de nivel A y AA que encontré (idioma, título, alternativas, estructura, enlaces, foco, contraste, zoom, reflow, tabla, etiquetas y botones). Pero no puedo afirmarlo del todo porque solo he revisado una parte de WCAG. Comprobaría además: el orden del foco (2.4.3), el espaciado del texto (1.4.12), el contraste del texto sobre la imagen del hero, que los enlaces «#» llevan a páginas reales, probar con otros lectores de pantalla y navegadores, y pasar el validador HTML. Los enlaces a Aviso legal, Privacidad y Cookies tampoco los he revisado porque no existen todavía.
