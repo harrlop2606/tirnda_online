@@ -123,3 +123,12 @@ a { color: #8FA33F; }
   color: #2B3318;
   font-weight: bold;
 }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
