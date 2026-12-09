@@ -1,40 +1,40 @@
 # Olivar de la Sierra · Práctica UD3 (accesibilidad de una tienda online)
 
-Nombre y apellidos:
+Nombre y apellidos:Hugo Arrabal López
 
 ## Enlaces
 
-- Repositorio:
-- Página publicada (GitHub Pages):
+- Repositorio:https://github.com/harrlop2606/tirnda_online
+- Página publicada (GitHub Pages):https://harrlop2606.github.io/tirnda_online/
 
 ## 1. Las 15 mejoras
 
-Rellena una fila por cada mejora que apliques. En «Dónde» indica el fichero y el elemento (por ejemplo, `index.html`, etiqueta `<html>`). En «Por qué» explica el problema y a qué usuarios afecta, con tus palabras.
+Rellena una fila por cada mejora que apliques. En «Dónde» indica el fichero y el elemento (por ejemplo, 'index.html', etiqueta '<html>'). En «Por qué» explica el problema y a qué usuarios afecta, con tus palabras.
 
-| Nº | Dónde | Qué he cambiado | Criterio WCAG (nº y nivel) | Por qué (problema y a quién ayuda) |
-|----|-------|-----------------|----------------------------|-------------------------------------|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-| 6 | | | | |
-| 7 | | | | |
-| 8 | | | | |
-| 9 | | | | |
-| 10 | | | | |
-| 11 | | | | |
-| 12 | | | | |
-| 13 | | | | |
-| 14 | | | | |
-| 15 | | | | |
+| Nº  | Dónde | Qué he cambiado | Criterio WCAG (nº y nivel) | Por qué (problema y a quién ayuda) |
+| --- | ----- | --------------- | -------------------------- | ---------------------------------- |
+| 1 | 'index.html', '<html>' | Añadí 'lang="es"' | 3.1.1 (A) | Sin idioma, el lector de pantalla leía mal el texto en español. Ayuda a personas ciegas.|
+| 2   |       |                 |                            |                                    |
+| 3   |       |                 |                            |                                    |
+| 4   |       |                 |                            |                                    |
+| 5   |       |                 |                            |                                    |
+| 6   |       |                 |                            |                                    |
+| 7   |       |                 |                            |                                    |
+| 8   |       |                 |                            |                                    |
+| 9   |       |                 |                            |                                    |
+| 10  |       |                 |                            |                                    |
+| 11  |       |                 |                            |                                    |
+| 12  |       |                 |                            |                                    |
+| 13  |       |                 |                            |                                    |
+| 14  |       |                 |                            |                                    |
+| 15  |       |                 |                            |                                    |
 
 ## 2. Retos extra (opcional)
 
 | Reto | Qué he hecho | Criterio WCAG | Por qué |
-|------|--------------|---------------|---------|
-| A | | | |
-| B | | | |
+| ---- | ------------ | ------------- | ------- |
+| A    |              |               |         |
+| B    |              |               |         |
 
 ## 3. Auditoría automática (antes y después)
 
@@ -56,6 +56,6 @@ Herramienta utilizada (axe DevTools, WAVE o Lighthouse):
 ## 5. Reflexión
 
 1. ¿Qué mejora crees que beneficia a más tipos de usuarios? Razónalo:
-2. ¿Por qué un `<div onclick="...">` no equivale a un `<button>`? Pon al menos tres diferencias:
+2. ¿Por qué un '<div onclick="...">' no equivale a un '<button>'? Pon al menos tres diferencias:
 3. ¿Qué no puede detectar una herramienta automática y por qué sigue siendo necesaria la revisión manual?
 4. ¿Qué nivel de conformidad WCAG (A, AA o AAA) crees que cumple ahora la página? ¿Qué más comprobarías para afirmarlo?
