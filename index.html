@@ -65,7 +65,7 @@
 
     </div>
 
-    <p class="carrito">Carrito: <span id="carrito">0</span> productos</p>
+    <p class="carrito" aria-live="polite">Carrito: <span id="carrito">0</span> productos</p>
 
     <h4 class="seccion__titulo">Gastos de envío</h4>
     <div class="tabla-contenedor"></div>
@@ -101,16 +101,19 @@
     <h4 class="seccion__titulo">Contacto</h4>
     <form class="formulario" action="#" method="post">
       <label for="nombre">Nombre</label>
-      <input class="formulario__control" type="text" id="nombre" name="nombre" autocomplete="name">
+      <input class="formulario__control" type="text" id="nombre" name="nombre" autocomplete="name" aria-describedby="error-nombre">
+      <p class="error" id="error-nombre" hidden></p>
 
       <label for="correo">Correo electrónico</label>
-      <input class="formulario__control" type="email" id="correo" name="correo" autocomplete="email">
+      <input class="formulario__control" type="email" id="correo" name="correo" autocomplete="email" aria-describedby="error-correo">
+      <p class="error" id="error-correo" hidden></p>
 
       <label for="telefono">Teléfono</label>
       <input class="formulario__control" type="tel" id="telefono" name="telefono" autocomplete="tel">
 
       <label for="mensaje">Mensaje</label>
       <textarea class="formulario__control formulario__control--mensaje" id="mensaje" name="mensaje"></textarea>
+      <p class="estado" id="estado-formulario" role="status"></p>
       <button type="button" class="boton boton--enviar" onclick="enviar()">Enviar mensaje</button>
     </form>
 

@@ -34,7 +34,7 @@ Rellena una fila por cada mejora que apliques. En «Dónde» indica el fichero y
 | Reto | Qué he hecho | Criterio WCAG | Por qué |
 | ---- | ------------ | ------------- | ------- |
 | A    |              |               |         |
-| B    |              |               |         |
+| B | `index.html` (formulario y contador), `script.js` y `estilos.css` | Quité el `alert` y puse un mensaje de error de texto junto a cada campo, con `aria-invalid` y `aria-describedby`; el foco va al primer campo con error; valido que el correo tenga @; añadí `aria-live` al contador del carrito y un aviso con `role="status"` | 3.3.1 Identificación de errores (A), 1.4.1 Uso del color (A) y 4.1.3 Mensajes de estado (AA) | Los errores solo se marcaban con borde rojo y un `alert`, así que quien no distingue el rojo o usa lector no sabía qué campo fallaba. Ayuda a personas ciegas, con daltonismo y a quien usa teclado. |
 
 ## 3. Auditoría automática (antes y después)
 
@@ -50,7 +50,7 @@ Herramienta utilizada (axe DevTools, WAVE o Lighthouse):
 
 - [ ] Recorrer la página solo con el teclado (Tab, Mayús+Tab, Enter y Espacio):
 - [ ] Ampliar la página al 200 % y a 400 % (ancho equivalente de 320 px):
-- [ ] Probar el formulario con errores (vacío y con un correo sin @):
+- [X] Probar el formulario con errores (vacío y con un correo sin @):
 - [ ] Escuchar la página con un lector de pantalla (Orca en Linux, NVDA en Windows) durante al menos un minuto:
 
 ## 5. Reflexión

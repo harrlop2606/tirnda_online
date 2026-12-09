@@ -148,6 +148,11 @@ a { color: #5C6B1E; }
 
 .formulario label { font-size: 13px; color: #595959; margin-bottom: -6px; }
 
+/* Errores del formulario */
+.error { margin: -6px 0 0; font-size: 13px; font-weight: bold; color: #B00020; }
+.formulario__control[aria-invalid="true"] { border: 2px solid #B00020; }
+.estado { margin: 0; font-size: 14px; color: #2B3318; }
+
 @media (max-width: 600px) {
   .hero__imagen { height: 200px; border-radius: 8px 8px 0 0; }
   .hero__texto {
